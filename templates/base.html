@@ -12,11 +12,12 @@
             box-sizing: border-box;
         }
 
+        /* 🎨 Clean Matte Background with Deep Steel Text */
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
             line-height: 1.6;
-            color: #2b2d42;
-            background-color: #f7f7fb;
+            color: #1E293B;            /* Deep slate gray (instead of pure harsh black) */
+            background-color: #F8FAFC; /* Softer, matte off-white (easy on the eyes) */
         }
 
         a {
@@ -34,8 +35,9 @@
             padding: 0 20px;
         }
 
+        /* 💼 Premium Professional Header */
         header {
-            background-color: #2b2d42;
+            background-color: #0F172A; /* Slate Black background for high contrast */
             padding: 18px 0;
         }
 
@@ -46,7 +48,7 @@
         }
 
         .logo {
-            color: #edf2f4;
+            color: #F8FAFC;
             font-size: 1.4rem;
             font-weight: bold;
             letter-spacing: 1px;
@@ -58,16 +60,18 @@
         }
 
         .nav-links a {
-            color: #edf2f4;
+            color: #94A3B8; /* Muted gray for inactive links */
             font-weight: 500;
             padding: 6px 4px;
             border-bottom: 2px solid transparent;
-            transition: border-color 0.2s ease;
+            transition: all 0.2s ease;
         }
 
+        /* 💎 Smooth transition to Slate Blue on Hover */
         .nav-links a:hover,
         .nav-links a.active {
-            border-bottom: 2px solid #ef233c;
+            color: #38BDF8;             /* Tech Cyan/Blue accent highlight */
+            border-bottom: 2px solid #38BDF8;
         }
 
         main {
@@ -78,16 +82,17 @@
         h1 {
             font-size: 2.2rem;
             margin-bottom: 16px;
+            color: #0F172A; /* Crisp deep title color */
         }
 
         p {
             margin-bottom: 14px;
-            color: #4a4e69;
+            color: #475569; /* Soft dark gray for comfortable reading */
         }
 
         footer {
-            background-color: #2b2d42;
-            color: #edf2f4;
+            background-color: #0F172A;
+            color: #94A3B8;
             text-align: center;
             padding: 20px 0;
             font-size: 0.9rem;
@@ -124,15 +129,33 @@
         }
 
         .info-list strong {
-            color: #2b2d42;
+            color: #0F172A;
         }
 
-        /* Hero block style additions for home.html */
+        /* 🚀 Hero Block Adjustments for home.html */
         .hero { text-align: center; padding: 40px 0; }
         .hero-img { border-radius: 50%; margin-bottom: 20px; width: 180px; height: 180px; object-fit: cover; }
-        .hero h1 span { color: #ef233c; }
-        .btn { display: inline-block; background: #ef233c; color: #fff; padding: 10px 24px; border-radius: 5px; margin-top: 20px; font-weight: bold; }
-        .btn:hover { background: #d90429; }
+        
+        /* 🔵 Sweeps out the bright red "Stella" for Deep Slate Blue */
+        .hero h1 span, .developer-name { 
+            color: #0284C7; 
+            font-weight: bold;
+        }
+        
+        /* Premium Solid Interactive Button */
+        .btn { 
+            display: inline-block; 
+            background: #0284C7; /* Rich, professional slate blue */
+            color: #fff; 
+            padding: 10px 24px; 
+            border-radius: 5px; 
+            margin-top: 20px; 
+            font-weight: bold; 
+            transition: background 0.2s ease;
+        }
+        .btn:hover { 
+            background: #0369A1; /* Darker blue on hover */
+        }
     </style>
 </head>
 <body>
@@ -141,13 +164,12 @@
         <div class="container">
             <nav>
                 <a href="{% url 'home' %}" class="logo">Stella</a>
-<ul class="nav-links">
-    <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
-    <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
-    <li><a href="{% url 'skills' %}" class="{% if request.resolver_match.url_name == 'skills' %}active{% endif %}">Skills</a></li>
-    <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
-</ul>
-
+                <ul class="nav-links">
+                    <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+                    <li><a href="{% url 'skills' %}" class="{% if request.resolver_match.url_name == 'skills' %}active{% endif %}">Skills</a></li>
+                    <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+                </ul>
             </nav>
         </div>
     </header>
