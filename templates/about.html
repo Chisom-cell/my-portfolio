@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+About | My Portfolio
+{% endblock %}
+
+{% block content %}
+<h1>About Me</h1>
+
+<div class="about-section">
+    <div class="about-img">
+        <img src="https://placeholder.com" alt="Stella">
+    </div>
+
+    <div class="about-text">
+        <p>
+            {{ bio }}
+        </p>
+        <p>
+            Currently, I'm sharpening my skills in Python, data analysis, and Django,
+            and working on projects that combine backend logic with clean, user-friendly design.
+        </p>
+
+        <ul class="info-list">
+            <li><strong>Location:</strong> Abia State, Nigeria</li>
+            <li><strong>Focus Areas:</strong> Python, Django, Data Analysis</li>
+            <li><strong>Currently Learning:</strong> Web Development with Django</li>
+        </ul>
+    </div>
+</div>
+{% endblock content %}

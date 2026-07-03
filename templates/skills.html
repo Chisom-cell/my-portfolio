@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}
+Skills | My Portfolio
+{% endblock %}
+
+{% block content %}
+<h1>My Technical Skills</h1>
+<p>Here are the core programming languages, frameworks, and workflow tools I am mastering:</p>
+
+<div class="about-section">
+    <div class="about-text">
+        <ul class="info-list" style="margin-top: 20px;">
+            {% for skill in my_skills %}
+                <li style="background: #ffffff; padding: 12px 18px; margin-bottom: 12px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 4px solid #ef233c;">
+                    <strong>{{ skill }}</strong>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock content %}

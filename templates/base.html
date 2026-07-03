@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Portfolio{% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2b2d42;
+            background-color: #f7f7fb;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: #2b2d42;
+            padding: 18px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #edf2f4;
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #edf2f4;
+            font-weight: 500;
+            padding: 6px 4px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            border-bottom: 2px solid #ef233c;
+        }
+
+        main {
+            min-height: 70vh;
+            padding: 50px 0;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            color: #4a4e69;
+        }
+
+        footer {
+            background-color: #2b2d42;
+            color: #edf2f4;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Page-specific styles */
+        .about-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .about-img {
+            flex: 0 0 220px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .info-list {
+            margin-top: 16px;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+        }
+
+        .info-list strong {
+            color: #2b2d42;
+        }
+
+        /* Hero block style additions for home.html */
+        .hero { text-align: center; padding: 40px 0; }
+        .hero-img { border-radius: 50%; margin-bottom: 20px; width: 180px; height: 180px; object-fit: cover; }
+        .hero h1 span { color: #ef233c; }
+        .btn { display: inline-block; background: #ef233c; color: #fff; padding: 10px 24px; border-radius: 5px; margin-top: 20px; font-weight: bold; }
+        .btn:hover { background: #d90429; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="{% url 'home' %}" class="logo">Stella</a>
+<ul class="nav-links">
+    <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+    <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+    <li><a href="{% url 'skills' %}" class="{% if request.resolver_match.url_name == 'skills' %}active{% endif %}">Skills</a></li>
+    <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            {% block content %}
+            <!-- Content from other templates will inject here -->
+            {% endblock content %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; {% now "Y" %} Stella. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

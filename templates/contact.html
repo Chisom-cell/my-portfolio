@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}
+Contact | My Portfolio
+{% endblock %}
+
+{% block content %}
+<h1>Get In Touch</h1>
+<p>If you would like to collaborate on a backend project or chat about code, feel free to reach out to me through any of the channels below:</p>
+
+<div class="about-section" style="margin-top: 30px;">
+    <div class="about-text">
+        <ul class="info-list">
+            <li style="margin-bottom: 15px;">
+                <strong>📧 Email Address:</strong> 
+                <a href="mailto:{{ email }}" style="color: #ef233c; font-weight: 500;">{{ email }}</a>
+            </li>
+            <li style="margin-bottom: 15px;">
+                <strong>💻 GitHub Profile:</strong> 
+                <a href="{{ github }}" target="_blank" style="color: #ef233c; font-weight: 500;">{{ github }}</a>
+            </li>
+            <li style="margin-bottom: 15px;">
+                <strong>📍 Current Location:</strong> Abia State, Nigeria
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Moved inside the block so Django displays it properly -->
+<form action="#" method="POST" style="margin-top: 40px; display: flex; flex-direction: column; gap: 15px; max-width: 500px;">
+    {% csrf_token %}
+    <div>
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Your Name:</label>
+        <input type="text" name="name" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+    <div>
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Your Email:</label>
+        <input type="email" name="email" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+    <div>
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Message:</label>
+        <textarea name="message" rows="5" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+    </div>
+    
+    <button type="submit" class="btn" style="
+        background-color: #ef233c; 
+        color: white; 
+        font-weight: 600; 
+        font-size: 16px;
+        padding: 12px 24px; 
+        border: none; 
+        border-radius: 6px; 
+        cursor: pointer; 
+        align-self: flex-start;
+        box-shadow: 0 4px 6px rgba(239, 35, 60, 0.2);
+        transition: all 0.2s ease-in-out;
+    " onmouseover="this.style.backgroundColor='#d90429'; this.style.transform='translateY(-2px)';" 
+       onmouseout="this.style.backgroundColor='#ef233c'; this.style.transform='translateY(0)';"
+    >
+        Send Message
+    </button>
+</form>
+
+{% endblock content %}
