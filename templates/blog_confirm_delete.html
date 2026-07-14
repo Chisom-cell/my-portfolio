@@ -1,0 +1,7 @@
+<h2>Delete Post</h2>
+<p>Are you sure you want to delete "<strong>{{ post.title }}</strong>"?</p>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Yes, delete it</button>
+    <a href="{% url 'blog_list' %}">Cancel</a>
+</form>

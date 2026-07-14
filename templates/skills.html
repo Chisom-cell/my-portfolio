@@ -10,12 +10,33 @@ Skills | My Portfolio
 
 <div class="about-section">
     <div class="about-text">
-        <ul class="info-list" style="margin-top: 20px;">
+        <!-- Added list-style-type: none and padding: 0 to remove default bullet points -->
+        <ul class="info-list" style="margin-top: 20px; list-style-type: none; padding: 0;">
+            
             {% for skill in my_skills %}
                 <li style="background: #ffffff; padding: 12px 18px; margin-bottom: 12px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 4px solid #ef233c;">
-                    <strong>{{ skill }}</strong>
+                    
+                    <!-- Skill Name and Percentage side-by-side -->
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong>{{ skill.name }}</strong>
+                        <span style="color: #ef233c; font-weight: bold;">{{ skill.proficiency }}%</span>
+                    </div>
+                    
+                    <!-- Visual Progress Bar -->
+                    <div style="background-color: #f1f1f1; border-radius: 5px; height: 8px; width: 100%; margin-top: 8px;">
+                        <!-- The width is dynamically set by the skill.level from the database! -->
+                        <div style="background-color: #ef233c; height: 8px; border-radius: 5px; width: {{ skill.profociency }}%;"></div>
+                    </div>
+
+                </li>
+
+            {% empty %}
+                <!-- This shows up if you haven't added any skills in the admin panel yet -->
+                <li style="background: #ffffff; padding: 12px 18px; border-radius: 6px; text-align: center;">
+                    No skills added yet. Go to the admin panel to add some!
                 </li>
             {% endfor %}
+
         </ul>
     </div>
 </div>

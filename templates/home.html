@@ -1,21 +1,69 @@
 {% extends "base.html" %}
 
+{% load static %}
+
 {% block title %}
 Home
 {% endblock title %}
 
 {% block content %}
 
- 
+<!-- 1. Hero Section with Dynamic Greeting -->
 <section class="hero">
-    <img src="https://via.placeholder.com/180" alt="Your Name" class="hero-img">
+    <img src="{% static 'images/stella.png' %}" alt="Stella" class="hero-img">
 
-    <h1>Hi, I'm <span>Stella</span></h1>
+    <!-- We replaced "Hi" with "{{ greeting }}" so it changes based on the time of day! -->
+    <h1>{{ greeting }}, I'm <span>Stella</span></h1>
     <p>
         I'm a developer who loves building clean, functional web applications.
         Welcome to my portfolio — take a look around to see my skills and projects.
     </p>
-    <a href="{% url "contact" %}" class="btn">Get In Touch</a>
+    <a href="{% url 'contact' %}" class="btn">Get In Touch</a>
 </section>
- 
+
+
+<!-- 2. Projects Section (Displays the list from views.py) -->
+<section class="projects-section" style="margin-top: 60px; padding: 20px;">
+    <h2 style="text-align: center; margin-bottom: 30px;">My Projects</h2>
+    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        
+        {% for project in projects %}
+            <div style="background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 300px; border-top: 4px solid #ef233c;">
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.desc }}</p>
+                <p><strong style="color: #ef233c;">Tech Stack:</strong> {{ project.tech }}</p>
+            </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+
+<!-- 3. Recent Blog Posts Section (Displays data from your Database!) -->
+<section class="blog-section" style="margin-top: 60px; padding: 20px; background-color: #f9f9f9;">
+    <h2 style="text-align: center; margin-bottom: 30px;">Recent Blog Posts</h2>
+    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        
+        {% for blog in blogs %}
+            <div style="background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 300px;">
+                
+                {% if blog.image %}
+                    <img src="{{ blog.image.url }}" alt="{{ blog.title }}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px; margin-bottom: 15px;">
+                {% endif %}
+
+                <h3>{{ blog.title }}</h3>
+                <p>{{ blog.description }}</p>
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                    <em>Published: {{ blog.date_created|date:"F d, Y" }}</em>
+                </p>
+            </div>
+
+        {% empty %}
+            <!-- This shows if you haven't added any blogs in the admin panel yet -->
+            <p style="text-align: center; width: 100%; color: #666;">No blog posts yet. Check back soon!</p>
+        {% endfor %}
+
+    </div>
+</section>
+
 {% endblock content %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Blog | My Portfolio{% endblock %}
+
+{% block content %}
+<section style="max-width: 800px; margin: 0 auto; padding: 20px 0;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+        <div>
+            <h1 style="font-size: 2.5rem; color: #0F172A; margin-bottom: 8px; font-weight: 700;">My Blog</h1>
+            <p style="color: #64748B; font-size: 1.1rem;">Thoughts, tutorials, and insights on web development.</p>
+        </div>
+        <a href="{% url 'blog_create' %}" style="background-color: #0284C7; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#0369A1'" onmouseout="this.style.backgroundColor='#0284C7'">
+            + New Post
+        </a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        {% for blog in blogs %}
+            <!-- 📄 Professional Snippet Card -->
+            <article style="background: #ffffff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); border: 1px solid #E2E8F0; border-left: 4px solid #0284C7; transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer;"
+                     onmouseover="this.style.transform='translateX(4px)'; this.style.boxShadow='0 10px 15px -3px rgba(0, 0, 0, 0.05)';" 
+                     onmouseout="this.style.transform='translateX(0)'; this.style.boxShadow='0 4px 6px -1px rgba(0, 0, 0, 0.05)';"
+                     onclick="window.location='{% url 'blog_detail' blog.pk %}'">
+
+                <!-- 🕒 Post Metadata Info Line -->
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span style="font-size: 0.85rem; color: #64748B; font-weight: 500;">
+                        {{ blog.date_created|date:"F d, Y" }}
+                    </span>
+                    <span style="width: 4px; height: 4px; background-color: #CBD5E1; border-radius: 50%;"></span>
+                    <span style="font-size: 0.75rem; background-color: #F0F9FF; color: #0369A1; padding: 2px 8px; border-radius: 9999px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                        Article
+                    </span>
+                </div>
+
+                <!-- 🔗 Title Link -->
+                <h2 style="margin-bottom: 12px; font-size: 1.6rem; font-weight: 700; line-height: 1.3;">
+                    <a href="{% url 'blog_detail' blog.pk %}" style="color: #0F172A; text-decoration: none; transition: color 0.2s;"
+                       onmouseover="this.style.color='#0284C7'; event.stopPropagation();" 
+                       onmouseout="this.style.color='#0F172A';">
+                        {{ blog.title }}
+                    </a>
+                </h2>
+
+                <!-- 📝 Description Snippet (Cleanly Truncated) -->
+                <p style="color: #475569; font-size: 1rem; line-height: 1.6; margin-bottom: 18px;">
+                    {{ blog.description|truncatewords:30 }}
+                </p>
+
+                <!-- 📑 Interactive Action Footer Link -->
+                <div>
+                    <a href="{% url 'blog_detail' blog.pk %}" style="color: #0284C7; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; transition: color 0.2s;"
+                       onmouseover="this.style.color='#0369A1'; event.stopPropagation();" 
+                       onmouseout="this.style.color='#0284C7';">
+                        Read full article &rarr;
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <!-- 📭 Styled Fallback Box -->
+            <div style="text-align: center; background: #ffffff; padding: 48px; border-radius: 12px; border: 1px dashed #CBD5E1;">
+                <p style="color: #64748B; font-size: 1.05rem; margin-bottom: 0;">No blog posts yet. Check back soon!</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock content %}

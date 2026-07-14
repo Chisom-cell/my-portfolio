@@ -1,0 +1,6 @@
+<h2>{{ title }}</h2>
+<form method="POST" enctype="multipart/form-data"> <!-- enctype is required for image uploads -->
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Post</button>
+</form>

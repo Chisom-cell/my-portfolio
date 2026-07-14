@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ blog.title }} | My Portfolio{% endblock %}
+
+{% block content %}
+<section style="max-width: 800px; margin: 0 auto; padding: 40px 20px;">
+    
+    <!-- Back Button -->
+    <a href="{% url 'blog_list' %}" style="color: #0284C7; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px; transition: color 0.2s;"
+       onmouseover="this.style.color='#0369A1'" onmouseout="this.style.color='#0284C7'">
+        &larr; Back to Blog
+    </a>
+
+    <!-- Blog Header -->
+    <h1 style="font-size: 2.5rem; color: #0F172A; margin-bottom: 16px; font-weight: 700; line-height: 1.2;">
+        {{ blog.title }}
+    </h1>
+
+    <!-- Metadata -->
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #E2E8F0;">
+        <span style="font-size: 0.9rem; color: #64748B; font-weight: 500;">
+            {{ blog.date_created|date:"F d, Y" }}
+        </span>
+        <span style="width: 4px; height: 4px; background-color: #CBD5E1; border-radius: 50%;"></span>
+        <span style="font-size: 0.85rem; background-color: #F0F9FF; color: #0369A1; padding: 4px 12px; border-radius: 9999px; font-weight: 600;">
+            Article
+        </span>
+    </div>
+
+    <!-- Featured Image (if available) -->
+    {% if blog.image %}
+        <div style="margin-bottom: 32px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+            <img src="{{ blog.image.url }}" alt="{{ blog.title }}" style="width: 100%; height: auto; display: block;">
+        </div>
+    {% endif %}
+
+    <!-- Blog Content -->
+    <div style="color: #334155; font-size: 1.125rem; line-height: 1.8; margin-bottom: 40px;">
+        <!-- Using linebreaks to convert new lines in the DB to HTML <br> tags -->
+        {{ blog.content|linebreaks }}
+    </div>
+
+    <!-- Edit/Delete Actions (Optional - visible to you) -->
+    <div style="border-top: 1px solid #E2E8F0; padding-top: 24px; display: flex; gap: 16px;">
+        <a href="{% url 'blog_update' blog.pk %}" style="background-color: #F1F5F9; color: #475569; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s;"
+           onmouseover="this.style.backgroundColor='#E2E8F0'" onmouseout="this.style.backgroundColor='#F1F5F9'">
+            Edit Post
+        </a>
+        <a href="{% url 'blog_delete' blog.pk %}" style="background-color: #FEF2F2; color: #EF4444; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s;"
+           onmouseover="this.style.backgroundColor='#FEE2E2'" onmouseout="this.style.backgroundColor='#FEF2F2'">
+            Delete Post
+        </a>
+    </div>
+
+</section>
+{% endblock content %}

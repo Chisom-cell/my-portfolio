@@ -132,7 +132,7 @@
             color: #0F172A;
         }
 
-        /* 🚀 Hero Block Adjustments for home.html */
+        /*  Hero Block Adjustments for home.html */
         .hero { text-align: center; padding: 40px 0; }
         .hero-img { border-radius: 50%; margin-bottom: 20px; width: 180px; height: 180px; object-fit: cover; }
         
@@ -156,6 +156,75 @@
         .btn:hover { 
             background: #0369A1; /* Darker blue on hover */
         }
+
+                /* ==========================================
+            Global Form Styling (For Contact & Blog)
+           ========================================== */
+        form p {
+            margin-bottom: 20px;
+        }
+        form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0F172A;
+            font-size: 0.95rem;
+        }
+        form input[type="text"],
+        form input[type="email"],
+        form input[type="file"],
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        form input:focus,
+        form textarea:focus,
+        form select:focus {
+            outline: none;
+            border-color: #0284C7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+        form textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+        form button[type="submit"] {
+            background-color: #0284C7;
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s ease;
+            margin-top: 10px;
+        }
+        form button[type="submit"]:hover {
+            background-color: #0369A1;
+        }
+        
+        /* Help text and error messages styling */
+        form .helptext {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.85rem;
+            color: #64748B;
+        }
+        form ul.errorlist {
+            color: #EF4444;
+            font-size: 0.9rem;
+            margin-top: 4px;
+            list-style: none;
+        }
+        
     </style>
 </head>
 <body>
@@ -168,17 +237,21 @@
                     <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
                     <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
                     <li><a href="{% url 'skills' %}" class="{% if request.resolver_match.url_name == 'skills' %}active{% endif %}">Skills</a></li>
+                    
+                    
+                    <li><a href="{% url 'blog_list' %}" class="{% if request.resolver_match.url_name == 'blog_list' %}active{% endif %}">Blog</a></li>
+                    
                     <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main>
+       <main>
         <div class="container">
+
             {% block content %}
-            <!-- Content from other templates will inject here -->
-            {% endblock content %}
+            {% endblock %}
         </div>
     </main>
 

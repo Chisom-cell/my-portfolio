@@ -1,0 +1,16 @@
+<h2>My Skills</h2>
+<div class="skills-grid">
+    {% for skill in skills %}
+    <div class="skill-card">
+        <i class="{{ skill.icon }}"></i> <!-- FontAwesome icon -->
+        <h3>{{ skill.name }}</h3>
+        <div class="progress-bar">
+            <div class="progress" style="width: {{ skill.proficiency }}%;">
+                {{ skill.proficiency }}%
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No skills added yet. Add some in the admin panel!</p>
+    {% endfor %}
+</div>

@@ -1,42 +1,34 @@
 {% extends "base.html" %}
 
-{% block title %}
-Contact | My Portfolio
-{% endblock %}
+{% block title %}Contact | My Portfolio{% endblock %}
 
+<!-- 👇 ADDED THIS LINE: Opens the content block for Django -->
 {% block content %}
+
 <h1>Get In Touch</h1>
-<p>If you would like to collaborate on a backend project or chat about code, feel free to reach out to me through any of the channels below:</p>
+<p style="color: #64748B;">Have a question or want to work together? Drop a message below!</p>
 
-<div class="about-section" style="margin-top: 30px;">
-    <div class="about-text">
-        <ul class="info-list">
-            <li style="margin-bottom: 15px;">
-                <strong>📧 Email Address:</strong> 
-                <a href="mailto:{{ email }}" style="color: #ef233c; font-weight: 500;">{{ email }}</a>
-            </li>
-            <li style="margin-bottom: 15px;">
-                <strong>💻 GitHub Profile:</strong> 
-                <a href="{{ github }}" target="_blank" style="color: #ef233c; font-weight: 500;">{{ github }}</a>
-            </li>
-            <li style="margin-bottom: 15px;">
-                <strong>📍 Current Location:</strong> Abia State, Nigeria
-            </li>
-        </ul>
-    </div>
-</div>
-
-<!-- Moved inside the block so Django displays it properly -->
-<form action="#" method="POST" style="margin-top: 40px; display: flex; flex-direction: column; gap: 15px; max-width: 500px;">
+<!-- Changed action="#" to action="" which is the standard Django practice for submitting to the same page -->
+<form action="" method="POST" style="margin-top: 40px; display: flex; flex-direction: column; gap: 15px; max-width: 500px;">
     {% csrf_token %}
+    
     <div>
         <label style="display: block; margin-bottom: 5px; font-weight: bold;">Your Name:</label>
-        <input type="text" name="name" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+        <!-- FIXED: Changed name="name" to name="full_name" -->
+        <input type="text" name="full_name" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
     </div>
+
+    <!-- ADDED: A new Subject field because your Contact model requires it -->
+    <div>
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Subject:</label>
+        <input type="text" name="subject" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+
     <div>
         <label style="display: block; margin-bottom: 5px; font-weight: bold;">Your Email:</label>
         <input type="email" name="email" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
     </div>
+
     <div>
         <label style="display: block; margin-bottom: 5px; font-weight: bold;">Message:</label>
         <textarea name="message" rows="5" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
@@ -61,4 +53,11 @@ Contact | My Portfolio
     </button>
 </form>
 
+<!-- Links section to safely pull context variables from views.py -->
+<div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+    <p><strong>Email:</strong> <a href="mailto:{{ email }}" style="color: #0284C7;">{{ email }}</a></p>
+    <p><strong>GitHub:</strong> <a href="{{ github }}" target="_blank" style="color: #0284C7;">{{ github }}</a></p>
+</div>
+
+<!-- 👇 ADDED THIS LINE: Closes the content block safely -->
 {% endblock content %}

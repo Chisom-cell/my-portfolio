@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}
 About | My Portfolio
@@ -9,7 +10,7 @@ About | My Portfolio
 
 <div class="about-section">
     <div class="about-img">
-        <img src="https://placeholder.com" alt="Stella">
+        <img src="{% static 'images/stella.png' %}" alt="Stella">
     </div>
 
     <div class="about-text">
