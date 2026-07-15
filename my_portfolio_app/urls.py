@@ -13,4 +13,7 @@ urlpatterns = [
     path('blog/create/', views.blog_create, name='blog_create'),
     path('blog/<int:pk>/update/', views.blog_update, name='blog_update'),
     path('blog/<int:pk>/delete/', views.blog_delete, name='blog_delete'),
+    path('register/', views.register_view, name='register'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
 ]

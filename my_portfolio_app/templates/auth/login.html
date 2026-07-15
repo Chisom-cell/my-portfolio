@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Login | My Portfolio{% endblock %}
+
+{% block content %}
+<div style="max-width: 450px; margin: 60px auto; background-color: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); border: 1px solid #E2E8F0;">
+    <h1 style="text-align: center; margin-bottom: 8px;">Welcome Back</h1>
+    <p style="text-align: center; color: #64748B; margin-bottom: 30px; font-size: 0.95rem;">Log in to securely manage your portfolio content.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Django renders username and password fields styled by your CSS -->
+        {{ form.as_p }}
+
+        <button type="submit" style="width: 100%; margin-top: 15px;">Sign In</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; font-size: 0.9rem; color: #64748B;">
+        Don't have an account? <a href="{% url 'register' %}" style="color: #0284C7; font-weight: 600; text-decoration: underline;">Register here</a>
+    </div>
+</div>
+{% endblock %}

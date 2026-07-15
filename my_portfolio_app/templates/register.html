@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Register | My Portfolio{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; background-color: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); border: 1px solid #E2E8F0;">
+    <h1 style="text-align: center; margin-bottom: 8px;">Create Account</h1>
+    <p style="text-align: center; color: #64748B; margin-bottom: 30px; font-size: 0.95rem;">Register an author profile to publish case studies and project posts.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Renders security password guidelines automatically -->
+        {{ form.as_p }}
+
+        <button type="submit" style="width: 100%; margin-top: 15px;">Register Account</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; font-size: 0.9rem; color: #64748B;">
+        Already registered? <a href="{% url 'login' %}" style="color: #0284C7; font-weight: 600; text-decoration: underline;">Log in here</a>
+    </div>
+</div>
+{% endblock %}
